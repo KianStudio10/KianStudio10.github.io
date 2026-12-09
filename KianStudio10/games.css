@@ -1,0 +1,485 @@
+/* GAMES PAGE */
+
+.games-hero {
+    min-height: 85vh;
+    position: relative;
+
+    display: flex;
+    align-items: center;
+
+    padding: 170px 10% 100px;
+
+    overflow: hidden;
+}
+
+.games-hero-content {
+    position: relative;
+    z-index: 2;
+}
+
+.games-overline {
+    font: 11px var(--en);
+    letter-spacing: 4px;
+    color: #888;
+
+    display: block;
+    margin-bottom: 35px;
+
+    animation: fadeUp 1s both;
+}
+
+.games-title {
+    font: 900 clamp(90px,16vw,190px)/.85 var(--en);
+    letter-spacing: -10px;
+}
+
+.games-title span {
+    display: block;
+
+    animation: titleReveal 1.2s both;
+}
+
+.games-title span:nth-child(2) {
+    animation-delay: .2s;
+}
+
+.games-outline {
+    color: transparent;
+    -webkit-text-stroke: 1px white;
+}
+
+.games-hero-content > p {
+    color: #888;
+    margin-top: 45px;
+    font-size: 15px;
+}
+
+.games-scroll {
+    margin-top: 100px;
+
+    display: flex;
+    align-items: center;
+    gap: 25px;
+
+    font: 9px var(--en);
+    letter-spacing: 3px;
+    color: #888;
+}
+
+.games-scroll-line {
+    width: 100px;
+    height: 1px;
+    background: white;
+    position: relative;
+    overflow: hidden;
+}
+
+.games-scroll-line::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: #555;
+    animation: scrollLine 2s infinite;
+}
+
+.games-hero-number {
+    position: absolute;
+    left: 10%;
+    bottom: 70px;
+    font: 11px var(--en);
+    letter-spacing: 3px;
+    color: #555;
+}
+
+
+/* SECTION TOP */
+
+.featured-game,
+.chapters-section,
+.future-games {
+    padding: 100px 10%;
+}
+
+.games-section-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding-bottom: 20px;
+    border-bottom: 1px solid #333;
+
+    font: 10px var(--en);
+    letter-spacing: 2px;
+    color: #888;
+
+    margin-bottom: 50px;
+}
+
+
+/* FEATURED */
+
+.featured-game-card {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 70px;
+    align-items: center;
+}
+
+.featured-image {
+    height: 560px;
+    position: relative;
+    overflow: hidden;
+    background: #111;
+}
+
+.featured-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+
+    transition: transform 1.2s;
+}
+
+.featured-image:hover img {
+    transform: scale(1.06);
+}
+
+.featured-image-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        to top,
+        rgba(0,0,0,.7),
+        transparent 50%
+    );
+}
+
+.featured-index {
+    position: absolute;
+    top: 25px;
+    left: 25px;
+    font: 800 60px var(--en);
+}
+
+.featured-image-caption {
+    position: absolute;
+    bottom: 25px;
+    left: 25px;
+    font: 9px var(--en);
+    letter-spacing: 3px;
+}
+
+.featured-status {
+    font: 10px var(--en);
+    color: #888;
+    letter-spacing: 2px;
+}
+
+.featured-information h2 {
+    font: 900 clamp(65px,8vw,110px)/.85 var(--en);
+    margin: 35px 0;
+    letter-spacing: -5px;
+}
+
+.featured-information h2 span {
+    color: #888;
+}
+
+.featured-line {
+    width: 80px;
+    height: 1px;
+    background: white;
+    margin-bottom: 30px;
+}
+
+.featured-information > p {
+    color: #999;
+    font-size: 14px;
+    line-height: 2.5;
+}
+
+.featured-tags {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 30px;
+}
+
+.featured-tags span {
+    border: 1px solid #333;
+    padding: 10px 13px;
+    font: 9px var(--en);
+    letter-spacing: 1px;
+}
+
+.featured-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+
+    margin-top: 50px;
+    padding-top: 25px;
+    border-top: 1px solid #333;
+}
+
+.featured-bottom > span {
+    font: 9px var(--en);
+    color: #888;
+    letter-spacing: 1px;
+}
+
+.featured-button {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    border: 1px solid white;
+    padding: 14px 18px;
+    font-size: 12px;
+    transition: .4s;
+}
+
+.featured-button:hover {
+    color: black;
+    background: white;
+}
+
+
+/* CHAPTERS */
+
+.chapters-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    margin-bottom: 50px;
+}
+
+.chapters-heading h2 {
+    font-size: clamp(40px,6vw,75px);
+}
+
+.chapters-heading h2 em {
+    font-style: normal;
+    color: #888;
+}
+
+.chapters-heading p {
+    color: #888;
+    font-size: 13px;
+}
+
+.chapter-grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 20px;
+}
+
+.chapter-card {
+    border: 1px solid #333;
+    transition: .5s;
+}
+
+.chapter-card:hover {
+    border-color: white;
+    transform: translateY(-8px);
+}
+
+.chapter-top {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 18px;
+    font: 9px var(--en);
+    color: #888;
+}
+
+.chapter-available {
+    color: #aaa;
+}
+
+.chapter-art {
+    height: 260px;
+    position: relative;
+    overflow: hidden;
+    background: #111;
+}
+
+.chapter-art img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .8s;
+}
+
+.chapter-card:hover .chapter-art img {
+    transform: scale(1.08);
+}
+
+.chapter-number {
+    position: absolute;
+    bottom: 15px;
+    left: 20px;
+    font: 800 60px var(--en);
+}
+
+.chapter-placeholder {
+    height: 260px;
+    background:
+        linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),
+        linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);
+
+    background-size: 30px 30px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    gap: 15px;
+}
+
+.chapter-placeholder span:first-child {
+    font: 900 100px var(--en);
+    color: transparent;
+    -webkit-text-stroke: 1px #555;
+}
+
+.chapter-placeholder span:last-child {
+    font: 10px var(--en);
+    letter-spacing: 4px;
+    color: #888;
+}
+
+.chapter-details {
+    padding: 25px;
+}
+
+.chapter-details h3 {
+    font: 800 30px var(--en);
+    margin-bottom: 15px;
+}
+
+.chapter-details p {
+    color: #999;
+    font-size: 12px;
+}
+
+.chapter-type {
+    display: block;
+    margin-top: 30px;
+    color: #666;
+    font: 9px var(--en);
+    letter-spacing: 2px;
+}
+
+
+/* FUTURE */
+
+.future-games {
+    background: #fff;
+    color: #000;
+    min-height: 550px;
+}
+
+.future-games .games-section-top {
+    border-color: #ddd;
+    color: #777;
+}
+
+.future-content {
+    padding: 40px 0;
+}
+
+.future-content > span {
+    font: 10px var(--en);
+    letter-spacing: 4px;
+    color: #777;
+}
+
+.future-content h2 {
+    font-size: clamp(45px,8vw,100px);
+    line-height: 1.5;
+    margin: 30px 0;
+}
+
+.future-content p {
+    color: #777;
+    font-size: 14px;
+}
+
+
+/* RESPONSIVE */
+
+@media(max-width:900px) {
+
+    .featured-game-card {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+
+    .featured-image {
+        height: 450px;
+    }
+
+    .chapter-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+}
+
+@media(max-width:600px) {
+
+    .games-hero {
+        min-height: 750px;
+        padding: 180px 7% 100px;
+    }
+
+    .games-title {
+        font-size: 85px;
+        letter-spacing: -5px;
+    }
+
+    .games-scroll {
+        margin-top: 70px;
+    }
+
+    .featured-game,
+    .chapters-section,
+    .future-games {
+        padding: 75px 7%;
+    }
+
+    .games-section-top {
+        font-size: 8px;
+        gap: 15px;
+    }
+
+    .featured-image {
+        height: 330px;
+    }
+
+    .featured-information h2 {
+        font-size: 70px;
+    }
+
+    .featured-bottom {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .chapters-heading {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+    }
+
+    .chapter-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .chapter-art,
+    .chapter-placeholder {
+        height: 300px;
+    }
+
+}

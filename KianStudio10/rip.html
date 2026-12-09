@@ -1,0 +1,941 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080808">
+<title>RIP — Uncle Amir | Kian Studio</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap');
+
+:root {
+    --bg: #080808;
+    --panel: #111;
+    --white: #f5f5f5;
+    --gray: #999;
+    --border: rgba(255,255,255,.1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--bg);
+    color: var(--white);
+    font-family: 'Vazirmatn', sans-serif;
+    overflow-x: hidden;
+}
+
+body.locked {
+    overflow: hidden;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button, input {
+    font: inherit;
+}
+
+::selection {
+    background: white;
+    color: black;
+}
+
+/* CURSOR */
+
+.cursor-dot,
+.cursor-ring {
+    position: fixed;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+    z-index: 9999;
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.cursor-dot {
+    width: 6px;
+    height: 6px;
+    background: white;
+}
+
+.cursor-ring {
+    width: 32px;
+    height: 32px;
+    border: 1px solid rgba(255,255,255,.7);
+    transition: width .25s, height .25s;
+}
+
+.cursor-ring.active {
+    width: 48px;
+    height: 48px;
+}
+
+/* BACKGROUND */
+
+.background-glow {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: -1;
+    background:
+        radial-gradient(circle at 50% 10%, rgba(255,255,255,.07), transparent 35%),
+        radial-gradient(circle at 10% 80%, rgba(255,255,255,.025), transparent 30%);
+}
+
+.noise {
+    position: fixed;
+    inset: 0;
+    opacity: .035;
+    pointer-events: none;
+    z-index: 100;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E");
+}
+
+/* LOGIN */
+
+#loginScreen {
+    position: fixed;
+    inset: 0;
+    z-index: 5000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: #080808;
+    transition: opacity .7s, visibility .7s;
+}
+
+#loginScreen.hidden {
+    opacity: 0;
+    visibility: hidden;
+}
+
+.login-box {
+    width: 100%;
+    max-width: 430px;
+    text-align: center;
+    padding: 48px 35px;
+    border: 1px solid var(--border);
+    background: rgba(255,255,255,.025);
+    border-radius: 20px;
+    animation: loginAppear 1s ease both;
+}
+
+.login-logo {
+    font-size: 13px;
+    letter-spacing: 5px;
+    color: #888;
+    direction: ltr;
+    margin-bottom: 35px;
+}
+
+.login-box h1 {
+    font-size: 38px;
+    font-weight: 900;
+    margin-bottom: 10px;
+}
+
+.login-box p {
+    color: var(--gray);
+    font-size: 13px;
+    margin-bottom: 30px;
+}
+
+.login-box input {
+    width: 100%;
+    padding: 15px;
+    background: #080808;
+    border: 1px solid #333;
+    color: white;
+    border-radius: 9px;
+    outline: none;
+    text-align: center;
+    direction: ltr;
+    transition: .3s;
+}
+
+.login-box input:focus {
+    border-color: white;
+    box-shadow: 0 0 20px rgba(255,255,255,.08);
+}
+
+.login-box button {
+    width: 100%;
+    margin-top: 15px;
+    padding: 14px;
+    border: none;
+    background: white;
+    color: black;
+    border-radius: 9px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.login-box button:hover {
+    background: #ccc;
+    transform: translateY(-2px);
+}
+
+#errorMessage {
+    color: #ff7777;
+    font-size: 12px;
+    margin-top: 15px;
+    min-height: 20px;
+}
+
+.login-footer {
+    margin-top: 30px;
+    color: #555;
+    font-size: 11px;
+    direction: ltr;
+}
+
+@keyframes loginAppear {
+    from { opacity: 0; transform: translateY(25px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* HEADER */
+
+header {
+    width: 100%;
+    padding: 25px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--border);
+    direction: ltr;
+}
+
+.brand {
+    font-size: 17px;
+    font-weight: 900;
+    letter-spacing: 2px;
+}
+
+.brand span {
+    color: #777;
+}
+
+.header-label {
+    font-size: 11px;
+    color: #777;
+    letter-spacing: 3px;
+}
+
+/* HERO */
+
+.hero {
+    min-height: 85vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 90px 8%;
+    text-align: center;
+}
+
+.hero-content {
+    max-width: 850px;
+}
+
+.badge {
+    display: inline-block;
+    padding: 8px 18px;
+    border: 1px solid #444;
+    border-radius: 30px;
+    color: #aaa;
+    font-size: 11px;
+    letter-spacing: 2px;
+    direction: ltr;
+    margin-bottom: 25px;
+}
+
+.hero h1 {
+    font-size: clamp(45px, 9vw, 100px);
+    line-height: 1.2;
+    font-weight: 900;
+    direction: ltr;
+}
+
+.hero h1 span {
+    color: #777;
+}
+
+.hero-description {
+    max-width: 620px;
+    margin: 25px auto 0;
+    line-height: 2.2;
+    color: #aaa;
+    font-size: 15px;
+}
+
+.scroll-indicator {
+    margin-top: 55px;
+    color: #777;
+    font-size: 11px;
+    letter-spacing: 3px;
+    direction: ltr;
+    animation: float 2s infinite ease-in-out;
+}
+
+@keyframes float {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(9px); }
+}
+
+/* SECTIONS */
+
+section.content-section {
+    padding: 90px 8%;
+}
+
+.section-heading {
+    margin-bottom: 40px;
+}
+
+.section-heading small {
+    color: #777;
+    letter-spacing: 3px;
+    direction: ltr;
+    display: block;
+    font-size: 11px;
+}
+
+.section-heading h2 {
+    font-size: clamp(27px, 4vw, 42px);
+    margin-top: 10px;
+    font-weight: 800;
+}
+
+.section-heading p {
+    color: #888;
+    margin-top: 8px;
+    font-size: 13px;
+}
+
+/* PROFILE */
+
+.profile-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 50px;
+    align-items: center;
+}
+
+.profile-image {
+    overflow: hidden;
+    border-radius: 18px;
+    border: 1px solid var(--border);
+    background: #111;
+}
+
+.profile-image img {
+    width: 100%;
+    display: block;
+    object-fit: cover;
+    transition: transform .8s;
+}
+
+.profile-image:hover img {
+    transform: scale(1.04);
+}
+
+.profile-text h3 {
+    font-size: 30px;
+    margin-bottom: 18px;
+}
+
+.profile-text p {
+    color: #aaa;
+    line-height: 2.4;
+    font-size: 14px;
+}
+
+/* MESSAGE */
+
+.message-card {
+    max-width: 900px;
+    margin: auto;
+    padding: clamp(25px, 5vw, 55px);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    background: linear-gradient(145deg, #151515, #0b0b0b);
+    position: relative;
+    overflow: hidden;
+}
+
+.message-card::before {
+    content: "“";
+    position: absolute;
+    top: -50px;
+    left: 25px;
+    font-size: 200px;
+    color: rgba(255,255,255,.035);
+    font-family: serif;
+}
+
+.message-from {
+    color: #777;
+    font-size: 12px;
+    margin-bottom: 25px;
+}
+
+.message-card h2 {
+    font-size: 27px;
+    margin-bottom: 25px;
+}
+
+.message-card p {
+    color: #c3c3c3;
+    font-size: 14px;
+    line-height: 2.6;
+    margin-bottom: 12px;
+}
+
+.message-signature {
+    margin-top: 35px;
+    padding-top: 25px;
+    border-top: 1px solid var(--border);
+    direction: ltr;
+    font-weight: 900;
+    letter-spacing: 3px;
+    font-size: 20px;
+}
+
+/* VIDEOS */
+
+.video-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px;
+}
+
+.video-card {
+    background: #111;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+    transition: transform .35s, border-color .35s;
+}
+
+.video-card:hover {
+    transform: translateY(-6px);
+    border-color: #777;
+}
+
+.video-card video {
+    display: block;
+    width: 100%;
+    background: #050505;
+    aspect-ratio: 16 / 9;
+    object-fit: contain;
+}
+
+.video-info {
+    padding: 17px 20px;
+}
+
+.video-info h3 {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.video-info span {
+    color: #777;
+    font-size: 10px;
+    direction: ltr;
+    display: block;
+    margin-top: 7px;
+}
+
+/* COMMUNITY */
+
+.community-box {
+    text-align: center;
+    padding: 65px 25px;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    background: #101010;
+}
+
+.community-box h2 {
+    font-size: 30px;
+    margin-bottom: 15px;
+}
+
+.community-box p {
+    color: #999;
+    font-size: 14px;
+    line-height: 2.2;
+    max-width: 600px;
+    margin: auto;
+}
+
+.community-button {
+    display: inline-block;
+    margin-top: 25px;
+    padding: 13px 30px;
+    background: white;
+    color: black;
+    border-radius: 7px;
+    font-size: 13px;
+    font-weight: 800;
+    transition: .3s;
+}
+
+.community-button:hover {
+    background: #ccc;
+    transform: translateY(-3px);
+}
+
+/* FOOTER */
+
+footer {
+    border-top: 1px solid var(--border);
+    padding: 35px 8%;
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+    color: #777;
+    font-size: 11px;
+    direction: ltr;
+}
+
+footer strong {
+    color: white;
+    letter-spacing: 2px;
+}
+
+/* REVEAL */
+
+.reveal {
+    opacity: 0;
+    transform: translateY(35px);
+    transition: opacity .8s ease, transform .8s ease;
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@media(max-width: 750px) {
+    header {
+        padding: 20px 6%;
+    }
+
+    .header-label {
+        font-size: 9px;
+    }
+
+    .hero {
+        min-height: 75vh;
+        padding: 70px 6%;
+    }
+
+    section.content-section {
+        padding: 65px 6%;
+    }
+
+    .profile-grid {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    .video-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .profile-text h3 {
+        font-size: 24px;
+    }
+
+    .message-card h2 {
+        font-size: 23px;
+    }
+
+    footer {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .cursor-dot, .cursor-ring {
+        display: none;
+    }
+}
+</style>
+</head>
+
+<body class="locked">
+
+<div class="background-glow"></div>
+<div class="noise"></div>
+
+<div class="cursor-dot"></div>
+<div class="cursor-ring"></div>
+
+<!-- LOGIN SCREEN -->
+
+<div id="loginScreen">
+    <div class="login-box">
+        <div class="login-logo">KIAN STUDIO</div>
+
+        <h1>RIP</h1>
+        <p>این صفحه مخصوص اعضای جامعه RIP است.</p>
+
+        <form id="loginForm">
+            <input
+                type="password"
+                id="passwordInput"
+                placeholder="Enter access password"
+                autocomplete="off"
+                required
+            >
+            <button type="submit">ورود به صفحه</button>
+        </form>
+
+        <div id="errorMessage"></div>
+
+        <div class="login-footer">
+            PRIVATE COMMUNITY ACCESS
+        </div>
+    </div>
+</div>
+
+<!-- MAIN WEBSITE -->
+
+<header>
+    <a class="brand" href="index.html">KIAN <span>STUDIO</span></a>
+    <div class="header-label">RIP COMMUNITY</div>
+</header>
+
+<main>
+
+    <!-- HERO -->
+
+    <section class="hero">
+        <div class="hero-content reveal">
+            <div class="badge">EXCLUSIVE COMMUNITY PAGE</div>
+
+            <h1>RIP <span>—</span> AMIR</h1>
+
+            <p class="hero-description">
+                یک صفحه اختصاصی برای عمو امیر و تمام بچه‌های RIP؛
+                جامعه‌ای که همیشه برای ما ارزشمند است.
+            </p>
+
+            <div class="scroll-indicator">SCROLL TO EXPLORE ↓</div>
+        </div>
+    </section>
+
+    <!-- PROFILE -->
+
+    <section class="content-section">
+        <div class="section-heading reveal">
+            <small>01 — INTRODUCTION</small>
+            <h2>عمو امیر</h2>
+            <p>به صفحه اختصاصی RIP خوش آمدید.</p>
+        </div>
+
+        <div class="profile-grid">
+            <div class="profile-image reveal">
+                <img
+                    src="assets/images/RIPAMO.webp"
+                    alt="تصویر عمو امیر"
+                    loading="lazy"
+                >
+            </div>
+
+            <div class="profile-text reveal">
+                <h3>یکی از بهترین‌ها ❤️</h3>
+
+                <p>
+                    این صفحه برای عمو امیر و بچه‌های دوست‌داشتنی RIP ساخته شده.
+                    اینجا قراره از پروژه‌ها، بازی‌ها، خبرها و برنامه‌های آینده
+                    Kian Studio باخبر بشید.
+                </p>
+
+                <p>
+                    از همراهی شما ممنونیم. حضور شما برای ما ارزشمنده.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- PERSONAL MESSAGE -->
+
+    <section class="content-section">
+        <div class="section-heading reveal">
+            <small>02 — A MESSAGE</small>
+            <h2>یک پیام از طرف سازنده استودیو</h2>
+        </div>
+
+        <div class="message-card reveal">
+            <div class="message-from">از طرف : سازنده استادیو</div>
+
+            <h2>عمو امیر سلام ❤️</h2>
+
+            <p>
+                تو یکی از بهترین استریمر و آپاراتر های ایران هستی.
+            </p>
+
+            <p>
+                و از اونجایی که خیلی از بازی هاس سبک فیر تو فدمی رو رفتی
+                گفتم یه بازی با داستانی طولانی و جذاب بنویسم.
+            </p>
+
+            <p>
+                اون بازی به زودی آماده میشه.
+            </p>
+
+            <p>
+                اگر خودت یا بچه ها RIP نظری دارید تو بخش ارتباط با ما ایدهتون رو بگید.
+            </p>
+
+            <p>
+                عمو بهترین هستی.
+            </p>
+
+            <p>
+                عمو و بچه های RIP تو قلب ما جا دارن.
+            </p>
+
+            <p>
+                فقط هم شما بچه های RIP میتونید این پسورد رو داشته باشید.
+            </p>
+
+            <p>
+                بازی ها اول برای شما میاد و فرداش انتشار عمومی و هر کاری داشتم
+                تو این صفحه بهتون میگم.
+            </p>
+
+            <p>
+                شما هم هر کاری داشتید بگید.
+            </p>
+
+            <p>
+                دوستتون داریم.
+            </p>
+
+            <div class="message-signature">
+                KIAN STUDIO
+            </div>
+        </div>
+    </section>
+
+    <!-- VIDEOS -->
+
+    <section class="content-section">
+        <div class="section-heading reveal">
+            <small>03 — VIDEO ARCHIVE</small>
+            <h2>آرشیو ویدیوها</h2>
+            <p>ویدیوهای انتخاب‌شده برای جامعه RIP</p>
+        </div>
+
+        <div class="video-grid">
+
+            <article class="video-card reveal">
+                <video controls preload="metadata">
+                    <source src="assets/VIDEO/amo-amir-hot-hot-hot-hot-molaei.mp4" type="video/mp4">
+                </video>
+                <div class="video-info">
+                    <h3>ویدیوی اول</h3>
+                    <span>AMO AMIR — VIDEO 01</span>
+                </div>
+            </article>
+
+            <article class="video-card reveal">
+                <video controls preload="metadata">
+                    <source src="assets/VIDEO/amo-amir-broadcast-rip.mp4" type="video/mp4">
+                </video>
+                <div class="video-info">
+                    <h3>ویدیوی دوم</h3>
+                    <span>RIP BROADCAST — VIDEO 02</span>
+                </div>
+            </article>
+
+            <article class="video-card reveal">
+                <video controls preload="metadata">
+                    <source src="assets/VIDEO/amo-amir-sad-rip-broadcast.mp4" type="video/mp4">
+                </video>
+                <div class="video-info">
+                    <h3>ویدیوی سوم</h3>
+                    <span>SAD RIP BROADCAST — VIDEO 03</span>
+                </div>
+            </article>
+
+            <article class="video-card reveal">
+                <video controls preload="metadata">
+                    <source src="assets/VIDEO/rip-broadcast-amo-amir-shocked.mp4" type="video/mp4">
+                </video>
+                <div class="video-info">
+                    <h3>ویدیوی چهارم</h3>
+                    <span>AMO AMIR SHOCKED — VIDEO 04</span>
+                </div>
+            </article>
+
+            <article class="video-card reveal">
+                <video controls preload="metadata">
+                    <source src="assets/VIDEO/amo-amir-rip-broadcast-advice.mp4" type="video/mp4">
+                </video>
+                <div class="video-info">
+                    <h3>ویدیوی پنجم</h3>
+                    <span>RIP BROADCAST ADVICE — VIDEO 05</span>
+                </div>
+            </article>
+
+            <article class="video-card reveal">
+                <video controls preload="metadata">
+                    <source src="assets/VIDEO/amo-amir-rip-broadcast.mp4" type="video/mp4">
+                </video>
+                <div class="video-info">
+                    <h3>ویدیوی ششم</h3>
+                    <span>RIP BROADCAST — VIDEO 06</span>
+                </div>
+            </article>
+
+            <article class="video-card reveal">
+                <video controls preload="metadata">
+                    <source src="assets/VIDEO/scared-and-stranger-amo-amir.mp4" type="video/mp4">
+                </video>
+                <div class="video-info">
+                    <h3>ویدیوی هفتم</h3>
+                    <span>SCARED AND STRANGER — VIDEO 07</span>
+                </div>
+            </article>
+
+        </div>
+    </section>
+
+    <!-- COMMUNITY -->
+
+    <section class="content-section">
+        <div class="community-box reveal">
+            <h2>RIP COMMUNITY</h2>
+
+            <p>
+                ایده، پیشنهاد یا نظری برای بازی آینده دارید؟
+                خوشحال می‌شیم نظرتون رو با ما به اشتراک بذارید.
+                پیام شما می‌تونه به شکل‌گیری پروژه‌های آینده کمک کنه.
+            </p>
+
+            <a href="contact.html" class="community-button">
+                ارتباط با Kian Studio
+            </a>
+        </div>
+    </section>
+
+</main>
+
+<footer>
+    <div>© 2026 <strong>KIAN STUDIO</strong></div>
+    <div>MADE FOR RIP COMMUNITY ❤️</div>
+</footer>
+
+<script>
+/* PASSWORD GATE */
+
+const ACCESS_PASSWORD = "RipTheBested1";
+
+const loginScreen = document.getElementById("loginScreen");
+const loginForm = document.getElementById("loginForm");
+const passwordInput = document.getElementById("passwordInput");
+const errorMessage = document.getElementById("errorMessage");
+
+loginForm.addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    if (passwordInput.value === ACCESS_PASSWORD) {
+        errorMessage.textContent = "";
+        loginScreen.classList.add("hidden");
+        document.body.classList.remove("locked");
+
+        setTimeout(() => {
+            loginScreen.style.display = "none";
+            revealObserver.observeAll?.();
+        }, 750);
+    } else {
+        errorMessage.textContent = "رمز عبور اشتباه است. دوباره تلاش کنید.";
+        passwordInput.value = "";
+        passwordInput.focus();
+    }
+});
+
+/* CUSTOM CURSOR */
+
+const cursorDot = document.querySelector(".cursor-dot");
+const cursorRing = document.querySelector(".cursor-ring");
+
+let mouseX = 0;
+let mouseY = 0;
+let ringX = 0;
+let ringY = 0;
+
+document.addEventListener("mousemove", function(e) {
+    mouseX = e.clientX;
+    mouseY = e.clientY;
+
+    cursorDot.style.left = mouseX + "px";
+    cursorDot.style.top = mouseY + "px";
+});
+
+function animateCursor() {
+    ringX += (mouseX - ringX) * .15;
+    ringY += (mouseY - ringY) * .15;
+
+    cursorRing.style.left = ringX + "px";
+    cursorRing.style.top = ringY + "px";
+
+    requestAnimationFrame(animateCursor);
+}
+
+animateCursor();
+
+document.querySelectorAll("a, button, input, video").forEach(element => {
+    element.addEventListener("mouseenter", () => cursorRing.classList.add("active"));
+    element.addEventListener("mouseleave", () => cursorRing.classList.remove("active"));
+});
+
+/* SCROLL REVEAL */
+
+const revealElements = document.querySelectorAll(".reveal");
+
+const revealObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            revealObserver.unobserve(entry.target);
+        }
+    });
+}, {
+    threshold: .12
+});
+
+revealElements.forEach(element => revealObserver.observe(element));
+
+/* VIDEO ERROR FALLBACK */
+
+document.querySelectorAll("video").forEach(video => {
+    video.addEventListener("error", function() {
+        console.warn("Video could not be loaded:", video.querySelector("source")?.src);
+    });
+});
+</script>
+
+</body>
+</html>

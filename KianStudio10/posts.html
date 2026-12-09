@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="آخرین نوشته‌ها، خبرها و برنامه‌های Kian Studio">
+  <title>Posts | Kian Studio</title>
+
+  <!-- استایل‌های مشترک سایت -->
+  <link rel="stylesheet" href="style.css">
+  <!-- استایل اختصاصی صفحه پست‌ها -->
+  <link rel="stylesheet" href="posts.css">
+  <link rel="stylesheet" href="site-upgrade.css">
+</head>
+<body class="posts-page">
+
+  <!-- اگر هدر سایت اصلی‌ات در صفحات دیگر ساختار متفاوتی دارد،
+       همین بخش را با هدر index.html یکسان کن. -->
+  <header class="posts-header">
+    <a class="posts-brand" href="index.html" aria-label="Kian Studio Home">
+      <span class="brand-mark">KS</span>
+      <span class="brand-name">KIAN STUDIO</span>
+    </a>
+
+    <nav class="posts-nav" id="navigation" aria-label="Main navigation">
+      <a href="index.html">خانه</a>
+      <a href="games.html">بازی‌ها</a>
+      <a href="about.html">درباره ما</a>
+      <a href="blog.html">بلاگ</a>
+      <a class="active" href="posts.html">پست‌ها</a>
+      <a href="contact.html">ارتباط با ما</a>
+    </nav>
+    <button class="menu-toggle" id="menuToggle" type="button" aria-label="باز کردن منو"><span></span><span></span></button>
+
+    <a class="posts-contact" href="contact.html">تماس با ما <span>↗</span></a>
+  </header>
+
+  <main>
+    <section class="posts-hero">
+      <div class="hero-kicker"><span></span> KIAN STUDIO / JOURNAL</div>
+      <h1>یادداشت‌های<br><em>ما.</em></h1>
+      <p>خبرها، مسیر ساخت و ایده‌هایی که آینده‌ی Kian Studio را شکل می‌دهند.</p>
+      <div class="hero-bottom">
+        <span>نوشته‌ها و خبرهای استودیو</span>
+        <span class="hero-index">01 — 05</span>
+      </div>
+    </section>
+
+    <section class="posts-list-section" aria-label="Posts">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">THE JOURNAL</span>
+          <h2>آخرین نوشته‌ها</h2>
+        </div>
+        <span class="section-note">برای خواندن و گفتگو</span>
+      </div>
+
+      <div id="postsGrid" class="posts-grid">
+
+        <article class="post-card post-featured" data-post-id="studio-beginning">
+          <div class="post-image image-beginning">
+            <img src="assets/images/1%20d.jpg" alt="تصویر مربوط به آغاز Kian Studio" loading="lazy">
+            <span class="image-number">01</span>
+          </div>
+          <div class="post-content">
+            <div class="post-meta"><span>داستان استودیو</span><span>یادداشت آغازین</span></div>
+            <h3>اولین روز Kian Studio</h3>
+            <p>هر مسیری از یک نقطه شروع می‌شود؛ اینجا از روزی می‌گوییم که ایده‌ی Kian Studio شکل گرفت و تصمیم گرفتیم مسیر ساختن را جدی دنبال کنیم.</p>
+            <button class="read-post-btn" type="button" data-open-post="studio-beginning">خواندن و دیدن نظرات <span>↗</span></button>
+          </div>
+        </article>
+
+        <article class="post-card" data-post-id="the-past-status">
+          <div class="post-image">
+            <img src="assets/images/TG1.png" alt="تصویر بازی The Past" loading="lazy">
+            <span class="image-number">02</span>
+          </div>
+          <div class="post-content">
+            <div class="post-meta"><span>توسعه بازی</span><span>The Past</span></div>
+            <h3>The Past در چه وضعیتی است؟</h3>
+            <p>نگاهی کوتاه به وضعیت فعلی توسعه‌ی The Past، بخش‌هایی که روی آن‌ها کار می‌کنیم و قدم بعدی پروژه.</p>
+            <button class="read-post-btn" type="button" data-open-post="the-past-status">خواندن و دیدن نظرات <span>↗</span></button>
+          </div>
+        </article>
+
+        <article class="post-card" data-post-id="studio-intro">
+          <div class="post-image logo-image">
+            <img src="assets/logo/LOGO.jpg" alt="لوگوی Kian Studio" loading="lazy">
+            <span class="image-number">03</span>
+          </div>
+          <div class="post-content">
+            <div class="post-meta"><span>معرفی</span><span>Kian Studio</span></div>
+            <h3>Kian Studio را بیشتر بشناسید</h3>
+            <p>ما چه کار می‌کنیم، چه چیزهایی برایمان مهم است و چرا به ساختن تجربه‌های تازه در دنیای بازی و نرم‌افزار علاقه داریم؟</p>
+            <button class="read-post-btn" type="button" data-open-post="studio-intro">خواندن و دیدن نظرات <span>↗</span></button>
+          </div>
+        </article>
+
+        <article class="post-card" data-post-id="software-roadmap">
+          <div class="post-image">
+            <img src="assets/images/G.jpg" alt="تصویر مرتبط با پروژه‌های نرم‌افزاری" loading="lazy">
+            <span class="image-number">04</span>
+          </div>
+          <div class="post-content">
+            <div class="post-meta"><span>نرم‌افزار</span><span>پروژه‌های آینده</span></div>
+            <h3>نرم‌افزارهایی که می‌خواهیم بسازیم</h3>
+            <p>از ابزارهای کاربردی تا ایده‌های تازه؛ با بخشی از مسیر نرم‌افزاری Kian Studio و پروژه‌هایی که قصد داریم توسعه دهیم آشنا شوید.</p>
+            <button class="read-post-btn" type="button" data-open-post="software-roadmap">خواندن و دیدن نظرات <span>↗</span></button>
+          </div>
+        </article>
+
+        <article class="post-card post-wide" data-post-id="our-future">
+          <div class="post-image future-image">
+            <div class="future-graphic" aria-hidden="true"><span>THE</span><strong>FUTURE</strong><i>IS IN PROGRESS</i></div>
+            <span class="image-number">05</span>
+          </div>
+          <div class="post-content">
+            <div class="post-meta"><span>چشم‌انداز</span><span>آینده</span></div>
+            <h3>از اینجا به بعد؛ آینده‌ی ما</h3>
+            <p>مسیر پیش رو، ایده‌هایی که می‌خواهیم به واقعیت تبدیل کنیم و هدفی که برای آینده‌ی Kian Studio در نظر داریم.</p>
+            <button class="read-post-btn" type="button" data-open-post="our-future">خواندن و دیدن نظرات <span>↗</span></button>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <section class="posts-note">
+      <span class="eyebrow">STAY CONNECTED</span>
+      <h2>هر قدم، یک داستان تازه.</h2>
+      <p>این صفحه به مرور با نوشته‌ها و خبرهای تازه به‌روزرسانی می‌شود.</p>
+    </section>
+  </main>
+
+  <footer class="posts-footer">
+    <a class="posts-brand" href="index.html"><span class="brand-mark">KS</span><span class="brand-name">KIAN STUDIO</span></a>
+    <span>© <span id="currentYear"></span> Kian Studio</span>
+    <a href="index.html">بازگشت به خانه ↑</a>
+  </footer>
+
+  <!-- پنجره جزئیات پست و کامنت‌ها -->
+  <div class="post-modal" id="postModal" aria-hidden="true">
+    <div class="modal-backdrop" data-close-modal></div>
+    <section class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" type="button" aria-label="بستن" data-close-modal>×</button>
+      <div class="modal-meta" id="modalMeta"></div>
+      <h2 id="modalTitle"></h2>
+      <div class="modal-body" id="modalBody"></div>
+
+      <div class="post-actions">
+        <button class="like-button" id="likeButton" type="button" aria-pressed="false">
+          <span class="heart">♡</span>
+          <span>لایک</span>
+          <strong id="likeCount">0</strong>
+        </button>
+        <span class="comment-total" id="commentTotal">۰ نظر</span>
+      </div>
+
+      <section class="comments-section">
+        <div class="comments-title">
+          <span class="eyebrow">DISCUSSION</span>
+          <h3>نظرات شما</h3>
+        </div>
+        <form id="commentForm" class="comment-form">
+          <label for="commentName">اسم شما</label>
+          <input id="commentName" name="name" type="text" maxlength="35" placeholder="مثلاً: علی" required>
+          <label for="commentText">کامنت</label>
+          <textarea id="commentText" name="comment" rows="3" maxlength="500" placeholder="نظرت رو بنویس..." required></textarea>
+          <button type="submit">ارسال نظر <span>↗</span></button>
+          <p class="local-warning">در نسخه فعلی، نظرها و لایک‌ها فقط در همین مرورگر ذخیره می‌شوند.</p>
+        </form>
+        <div id="commentsList" class="comments-list" aria-live="polite"></div>
+      </section>
+    </section>
+  </div>
+
+  <script src="script.js"></script>
+  <script src="posts.js"></script>
+</body>
+</html>

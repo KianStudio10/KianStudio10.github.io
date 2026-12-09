@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#050505">
+<meta name="description" content="راه‌های ارتباط با Kian Studio">
+<title>Contact | Kian Studio</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="site-upgrade.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+<div class="cursor-dot" aria-hidden="true"></div><div class="cursor-ring" aria-hidden="true"></div>
+<div class="background-grid"></div><div class="grain"></div>
+<header class="header" id="header">
+  <a href="index.html" class="brand"><img src="assets/logo/LOGO.jpg" alt="Kian Studio"><span>KIAN STUDIO</span></a>
+  <nav class="navigation" id="navigation" aria-label="منوی اصلی">
+    <a href="index.html" data-fa="خانه" data-en="Home">خانه</a>
+    <a href="games.html" data-fa="بازی‌ها" data-en="Games">بازی‌ها</a>
+    <a href="about.html" data-fa="درباره ما" data-en="About">درباره ما</a>
+    <a href="blog.html" data-fa="بلاگ" data-en="Blog">بلاگ</a>
+    <a href="posts.html" data-fa="پست‌ها" data-en="Posts">پست‌ها</a>
+    <a href="contact.html" class="active" data-fa="ارتباط با ما" data-en="Contact">ارتباط با ما</a>
+  </nav>
+  <div class="header-actions">
+    <button id="languageButton" class="language-button" type="button">EN</button>
+    <button class="menu-toggle" id="menuToggle" type="button" aria-label="باز کردن منو"><span></span><span></span></button>
+  </div>
+</header>
+<main>
+  <section class="contact-hero">
+    <span class="contact-kicker">KIAN STUDIO / GET IN TOUCH</span>
+    <h1 data-fa="بیایید <span>در ارتباط</span> باشیم." data-en="LET'S <span>CONNECT.</span>">بیایید <span>در ارتباط</span> باشیم.</h1>
+    <p data-fa="برای پرسش‌ها، پیشنهادها، همکاری یا صحبت درباره پروژه‌های Kian Studio می‌توانید از راه‌های زیر با ما ارتباط بگیرید."
+       data-en="Questions, ideas, feedback or project inquiries — feel free to reach out to Kian Studio.">برای پرسش‌ها، پیشنهادها، همکاری یا صحبت درباره پروژه‌های Kian Studio می‌توانید از راه‌های زیر با ما ارتباط بگیرید.</p>
+  </section>
+  <section class="contact-layout">
+    <div class="contact-info">
+      <span class="contact-kicker">01 / CONTACT DETAILS</span>
+      <h2 data-fa="هر گفت‌وگو،<br>یک شروع تازه." data-en="EVERY CONVERSATION<br>IS A NEW START.">هر گفت‌وگو،<br>یک شروع تازه.</h2>
+      <p data-fa="پیام خود را برای ما بفرستید. اگر درباره بازی‌ها، نرم‌افزارها یا فعالیت‌های استودیو سؤالی دارید، خوشحال می‌شویم آن را دریافت کنیم."
+         data-en="Send us a message. Whether it is about our games, software or studio, we would be glad to hear from you.">پیام خود را برای ما بفرستید. اگر درباره بازی‌ها، نرم‌افزارها یا فعالیت‌های استودیو سؤالی دارید، خوشحال می‌شویم آن را دریافت کنیم.</p>
+      <a class="contact-email" href="mailto:kian.nezhadali1392@gmail.com">kian.nezhadali1392@gmail.com <span>↗</span></a>
+      <div class="contact-detail">KIAN STUDIO · INDEPENDENT CREATIVE STUDIO</div>
+    </div>
+    <div class="contact-form-wrap">
+      <span class="contact-kicker">02 / SEND A MESSAGE</span>
+      <h2 data-fa="پیام شما" data-en="YOUR MESSAGE">پیام شما</h2>
+      <form class="contact-form" id="contactForm">
+        <label for="contactName" data-fa="نام شما" data-en="YOUR NAME">نام شما</label>
+        <input id="contactName" name="name" type="text" maxlength="80" required placeholder="نام و نام خانوادگی">
+        <label for="contactEmail" data-fa="ایمیل شما" data-en="YOUR EMAIL">ایمیل شما</label>
+        <input id="contactEmail" name="email" type="email" maxlength="120" required placeholder="name@example.com">
+        <label for="contactSubject" data-fa="موضوع پیام" data-en="MESSAGE SUBJECT">موضوع پیام</label>
+        <select id="contactSubject" name="subject" required>
+          <option value="General inquiry">پرسش عمومی</option>
+          <option value="Game development">بازی‌سازی</option>
+          <option value="Software">نرم‌افزار</option>
+          <option value="Collaboration">همکاری</option>
+          <option value="Feedback">پیشنهاد و بازخورد</option>
+        </select>
+        <label for="contactMessage" data-fa="متن پیام" data-en="MESSAGE">متن پیام</label>
+        <textarea id="contactMessage" name="message" rows="6" maxlength="3000" required placeholder="پیام خود را اینجا بنویسید..."></textarea>
+        <button type="submit"><span data-fa="آماده‌سازی ایمیل" data-en="PREPARE EMAIL">آماده‌سازی ایمیل</span> <b>↗</b></button>
+        <p class="form-hint" data-fa="با زدن دکمه، برنامه ایمیل دستگاه شما با متن آماده باز می‌شود. این فرم پیام را روی سایت ذخیره نمی‌کند."
+           data-en="This opens your email app with a prepared message. The website does not store submitted messages.">با زدن دکمه، برنامه ایمیل دستگاه شما با متن آماده باز می‌شود. این فرم پیام را روی سایت ذخیره نمی‌کند.</p>
+      </form>
+    </div>
+  </section>
+</main>
+<footer class="ks-footer"><span>© <span data-current-year></span> KIAN STUDIO</span><span> A NEW WORLD. A NEW STORY.</span><a href="index.html">BACK TO HOME ↑</a></footer>
+<script src="script.js"></script>
+<script>
+document.getElementById("contactForm").addEventListener("submit", function(event){
+  event.preventDefault();
+  const data = new FormData(this);
+  const subject = encodeURIComponent("[Kian Studio] " + data.get("subject"));
+  const body = encodeURIComponent(
+    "Name: " + data.get("name") + "\\n" +
+    "Email: " + data.get("email") + "\\n\\n" +
+    data.get("message")
+  );
+  window.location.href = "mailto:kian.nezhadali1392@gmail.com?subject=" + subject + "&body=" + body;
+});
+</script>
+</body>
+</html>
