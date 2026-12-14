@@ -1277,3 +1277,22 @@ img {
     }
 
 }
+.huma-register-link {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    padding: 9px 17px;
+    border: 1px solid #666;
+    border-radius: 6px;
+    color: #fff !important;
+    background: #202020;
+    text-decoration: none;
+    white-space: nowrap;
+    visibility: visible !important;
+    opacity: 1 !important;
+}
+
+.huma-register-link:hover {
+    background: #fff;
+    color: #000 !important;
+}
