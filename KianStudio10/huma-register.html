@@ -10,23 +10,31 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
 <style>
+
+/* RESET */
+
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
+/* BODY */
+
 body {
     min-height: 100vh;
     background: #080808;
     color: #fff;
     font-family: 'Manrope', sans-serif;
+
     display: flex;
     align-items: center;
     justify-content: center;
+
     padding: 25px;
     transition: .25s;
 }
@@ -35,50 +43,80 @@ body.persian {
     font-family: 'Vazirmatn', sans-serif;
 }
 
+/* BACKGROUND */
+
 .background {
     position: fixed;
     inset: 0;
+
     background:
-        radial-gradient(ellipse at 50% 20%, #292929 0%, transparent 55%),
+        radial-gradient(
+            ellipse at 50% 20%,
+            #292929 0%,
+            transparent 55%
+        ),
         #080808;
+
     z-index: -1;
 }
+
+/* REGISTER BOX */
 
 .register-box {
     width: 100%;
     max-width: 440px;
-    padding: 42px;
+
+    padding: 35px 42px;
+
     background: rgba(22,22,22,.92);
+
     border: 1px solid #353535;
     border-radius: 15px;
+
     box-shadow: 0 25px 80px rgba(0,0,0,.5);
-    position: relative;
 }
 
+/* LANGUAGE BUTTON */
+
 .language-switch {
-    position: absolute;
-    top: 18px;
-    right: 18px;
-    width: auto;
-    margin: 0;
-    padding: 7px 12px;
-    background: #222;
-    color: #ddd;
-    border: 1px solid #444;
-    border-radius: 5px;
-    font-size: 10px;
-    letter-spacing: 1px;
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 25px;
 }
 
 body.persian .language-switch {
-    right: auto;
-    left: 18px;
+    justify-content: flex-start;
 }
 
-.language-switch:hover {
-    background: #333;
-    transform: none;
+.language-button {
+    width: auto;
+
+    padding: 9px 16px;
+
+    margin: 0;
+
+    background: #222;
+    color: #fff;
+
+    border: 1px solid #484848;
+    border-radius: 7px;
+
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition: .25s;
 }
+
+.language-button:hover {
+    background: #383838;
+    border-color: #888;
+    transform: translateY(-2px);
+}
+
+/* LOGO */
 
 .logo {
     text-align: center;
@@ -98,6 +136,8 @@ body.persian .language-switch {
     margin-top: 9px;
 }
 
+/* TITLES */
+
 .title {
     font-size: 21px;
     font-weight: 700;
@@ -108,7 +148,10 @@ body.persian .language-switch {
     color: #858585;
     font-size: 12px;
     margin-bottom: 28px;
+    line-height: 1.8;
 }
+
+/* FORM */
 
 .form-group {
     margin-bottom: 18px;
@@ -116,21 +159,30 @@ body.persian .language-switch {
 
 label {
     display: block;
+
     color: #aaa;
+
     font-size: 11px;
     margin-bottom: 9px;
 }
 
 input {
     width: 100%;
+
     padding: 14px 15px;
+
     background: #101010;
+
     border: 1px solid #353535;
     border-radius: 7px;
+
     outline: none;
+
     color: white;
+
     font-family: inherit;
     font-size: 13px;
+
     transition: .25s;
 }
 
@@ -147,56 +199,91 @@ body.persian input {
     text-align: right;
 }
 
-button.submit-button {
+/* SUBMIT BUTTON */
+
+.submit-button {
     width: 100%;
+
     padding: 15px;
     margin-top: 10px;
+
     background: #e5e5e5;
     color: #080808;
+
     border: none;
     border-radius: 7px;
+
     font-family: inherit;
     font-size: 12px;
     font-weight: 800;
+
     letter-spacing: 2px;
+
     cursor: pointer;
+
     transition: .25s;
 }
 
-button.submit-button:hover {
+.submit-button:hover {
     background: white;
     transform: translateY(-2px);
 }
 
-body.persian button.submit-button {
+body.persian .submit-button {
     letter-spacing: 0;
 }
 
+/* MESSAGE */
+
 .message {
     display: none;
+
     margin-top: 18px;
     padding: 12px;
+
     border-radius: 6px;
+
     background: #252525;
     color: #ccc;
+
     font-size: 12px;
+
     text-align: center;
-    line-height: 1.8;
+    line-height: 1.9;
 }
+
+/* FOOTER */
 
 .footer {
     text-align: center;
+
     color: #555;
+
     font-size: 10px;
+
     margin-top: 30px;
+
     letter-spacing: 1px;
 }
 
+/* MOBILE */
+
 @media(max-width: 480px) {
-    .register-box {
-        padding: 45px 22px 30px;
+
+    body {
+        padding: 15px;
     }
+
+    .register-box {
+        padding: 30px 22px;
+    }
+
+    .logo h1 {
+        font-size: 34px;
+    }
+
 }
+
 </style>
 </head>
 
@@ -206,113 +293,186 @@ body.persian button.submit-button {
 
 <main class="register-box">
 
-<div class="language-switch">
-    <button type="button" id="languageButton">🇮🇷 فارسی</button>
-</div>
+    <!-- LANGUAGE SWITCH -->
+
+    <div class="language-switch">
+
+        <button
+            type="button"
+            class="language-button"
+            id="languageButton">
+
+            🇮🇷 فارسی
+
+        </button>
+
+    </div>
+
+    <!-- LOGO -->
 
     <header class="logo">
+
         <h1>HUMA</h1>
+
         <p>ACCOUNT SYSTEM</p>
+
     </header>
 
-    <h2 class="title" data-en="Create Account" data-fa="ساخت حساب کاربری">
+    <!-- TITLE -->
+
+    <h2
+        class="title"
+        data-en="Create Account"
+        data-fa="ساخت حساب کاربری">
+
         Create Account
+
     </h2>
 
-    <p class="subtitle"
-       data-en="Create your HUMA account."
-       data-fa="حساب کاربری HUMA خود را بسازید.">
+    <p
+        class="subtitle"
+        data-en="Create your HUMA account."
+        data-fa="حساب کاربری HUMA خود را بسازید.">
+
         Create your HUMA account.
+
     </p>
+
+    <!-- FORM -->
 
     <form id="registerForm">
 
         <div class="form-group">
-            <label for="name"
-                   data-en="FULL NAME"
-                   data-fa="نام و نام خانوادگی">
+
+            <label
+                for="name"
+                data-en="FULL NAME"
+                data-fa="نام و نام خانوادگی">
+
                 FULL NAME
+
             </label>
 
-            <input id="name" type="text"
-                   placeholder="Your name"
-                   data-placeholder-en="Your name"
-                   data-placeholder-fa="نام شما"
-                   autocomplete="name"
-                   required>
+            <input
+                id="name"
+                type="text"
+                placeholder="Your name"
+                data-placeholder-en="Your name"
+                data-placeholder-fa="نام شما"
+                autocomplete="name"
+                required>
+
         </div>
 
         <div class="form-group">
-            <label for="username"
-                   data-en="HUMA USERNAME"
-                   data-fa="نام کاربری HUMA">
+
+            <label
+                for="username"
+                data-en="HUMA USERNAME"
+                data-fa="نام کاربری HUMA">
+
                 HUMA USERNAME
+
             </label>
 
-            <input id="username" type="text"
-                   placeholder="Choose a username"
-                   data-placeholder-en="Choose a username"
-                   data-placeholder-fa="یک نام کاربری انتخاب کنید"
-                   minlength="3"
-                   autocomplete="username"
-                   required>
+            <input
+                id="username"
+                type="text"
+                placeholder="Choose a username"
+                data-placeholder-en="Choose a username"
+                data-placeholder-fa="یک نام کاربری انتخاب کنید"
+                minlength="3"
+                autocomplete="username"
+                required>
+
         </div>
 
         <div class="form-group">
-            <label for="contact"
-                   data-en="EMAIL OR PHONE NUMBER"
-                   data-fa="ایمیل یا شماره تلفن">
+
+            <label
+                for="contact"
+                data-en="EMAIL OR PHONE NUMBER"
+                data-fa="ایمیل یا شماره تلفن">
+
                 EMAIL OR PHONE NUMBER
+
             </label>
 
-            <input id="contact" type="text"
-                   placeholder="Email or +989xxxxxxxxx"
-                   data-placeholder-en="Email or +989xxxxxxxxx"
-                   data-placeholder-fa="ایمیل یا شماره تلفن"
-                   autocomplete="email"
-                   required>
+            <input
+                id="contact"
+                type="text"
+                placeholder="Email or +989xxxxxxxxx"
+                data-placeholder-en="Email or +989xxxxxxxxx"
+                data-placeholder-fa="ایمیل یا شماره تلفن"
+                autocomplete="email"
+                required>
+
         </div>
 
         <div class="form-group">
-            <label for="password"
-                   data-en="PASSWORD"
-                   data-fa="رمز عبور">
+
+            <label
+                for="password"
+                data-en="PASSWORD"
+                data-fa="رمز عبور">
+
                 PASSWORD
+
             </label>
 
-            <input id="password" type="password"
-                   placeholder="Create password"
-                   data-placeholder-en="Create password"
-                   data-placeholder-fa="یک رمز عبور بسازید"
-                   minlength="8"
-                   autocomplete="new-password"
-                   required>
+            <input
+                id="password"
+                type="password"
+                placeholder="Create password"
+                data-placeholder-en="Create password"
+                data-placeholder-fa="یک رمز عبور بسازید"
+                minlength="8"
+                autocomplete="new-password"
+                required>
+
         </div>
 
         <div class="form-group">
-            <label for="confirmPassword"
-                   data-en="CONFIRM PASSWORD"
-                   data-fa="تکرار رمز عبور">
+
+            <label
+                for="confirmPassword"
+                data-en="CONFIRM PASSWORD"
+                data-fa="تکرار رمز عبور">
+
                 CONFIRM PASSWORD
+
             </label>
 
-            <input id="confirmPassword" type="password"
-                   placeholder="Repeat password"
-                   data-placeholder-en="Repeat password"
-                   data-placeholder-fa="رمز عبور را تکرار کنید"
-                   autocomplete="new-password"
-                   required>
+            <input
+                id="confirmPassword"
+                type="password"
+                placeholder="Repeat password"
+                data-placeholder-en="Repeat password"
+                data-placeholder-fa="رمز عبور را تکرار کنید"
+                autocomplete="new-password"
+                required>
+
         </div>
 
-        <button type="submit" class="submit-button"
-                data-en="CREATE ACCOUNT"
-                data-fa="ساخت حساب کاربری">
+        <!-- SUBMIT -->
+
+        <button
+            type="submit"
+            class="submit-button"
+            data-en="CREATE ACCOUNT"
+            data-fa="ساخت حساب کاربری">
+
             CREATE ACCOUNT
+
         </button>
+
+        <!-- MESSAGE -->
 
         <div class="message" id="message"></div>
 
     </form>
+
+    <!-- FOOTER -->
 
     <footer class="footer">
         KIAN STUDIO © 2026
@@ -322,94 +482,193 @@ body.persian button.submit-button {
 
 <script>
 
+/* ELEMENTS */
+
 const form = document.getElementById("registerForm");
+
 const message = document.getElementById("message");
+
 const languageButton = document.getElementById("languageButton");
 
 let currentLanguage = "en";
 
+
+/* TRANSLATIONS */
+
 const translations = {
+
     en: {
-        passwordMismatch: "Passwords do not match.",
-        backendNotReady: "The registration interface is ready. Account storage is not connected yet.",
-        shortPassword: "Password must contain at least 8 characters.",
-        shortUsername: "Username must contain at least 3 characters."
+
+        passwordMismatch:
+            "Passwords do not match.",
+
+        backendNotReady:
+            "The registration interface is ready. Account storage is not connected yet.",
+
+        shortPassword:
+            "Password must contain at least 8 characters.",
+
+        shortUsername:
+            "Username must contain at least 3 characters."
+
     },
 
     fa: {
-        passwordMismatch: "رمزهای عبور با یکدیگر مطابقت ندارند.",
-        backendNotReady: "صفحه ثبت‌نام آماده است؛ اما سیستم ذخیره و ساخت حساب هنوز متصل نشده است.",
-        shortPassword: "رمز عبور باید حداقل ۸ کاراکتر داشته باشد.",
-        shortUsername: "نام کاربری باید حداقل ۳ کاراکتر داشته باشد."
+
+        passwordMismatch:
+            "رمزهای عبور با یکدیگر مطابقت ندارند.",
+
+        backendNotReady:
+            "صفحه ثبت‌نام آماده است؛ اما سیستم ذخیره و ساخت حساب هنوز متصل نشده است.",
+
+        shortPassword:
+            "رمز عبور باید حداقل ۸ کاراکتر داشته باشد.",
+
+        shortUsername:
+            "نام کاربری باید حداقل ۳ کاراکتر داشته باشد."
+
     }
+
 };
+
+
+/* CHANGE LANGUAGE */
 
 function changeLanguage(language) {
 
     currentLanguage = language;
 
     document.documentElement.lang = language;
-    document.documentElement.dir = language === "fa" ? "rtl" : "ltr";
 
-    document.body.classList.toggle("persian", language === "fa");
+    document.documentElement.dir =
+        language === "fa" ? "rtl" : "ltr";
+
+    document.body.classList.toggle(
+        "persian",
+        language === "fa"
+    );
+
+
+    /* TRANSLATE TEXT */
 
     document.querySelectorAll("[data-en][data-fa]").forEach(element => {
-        element.textContent = element.getAttribute(
-            language === "fa" ? "data-fa" : "data-en"
-        );
+
+        element.textContent =
+            element.getAttribute(
+                language === "fa" ? "data-fa" : "data-en"
+            );
+
     });
 
-    document.querySelectorAll("[data-placeholder-en][data-placeholder-fa]").forEach(element => {
-        element.placeholder = element.getAttribute(
-            language === "fa"
-                ? "data-placeholder-fa"
-                : "data-placeholder-en"
-        );
+
+    /* TRANSLATE PLACEHOLDERS */
+
+    document.querySelectorAll(
+        "[data-placeholder-en][data-placeholder-fa]"
+    ).forEach(element => {
+
+        element.placeholder =
+            element.getAttribute(
+                language === "fa"
+                    ? "data-placeholder-fa"
+                    : "data-placeholder-en"
+            );
+
     });
 
-    languageButton.textContent = language === "fa" ? "EN" : "FA";
 
-    document.title = language === "fa"
-        ? "HUMA | ساخت حساب کاربری"
-        : "HUMA | Create Account";
+    /* BUTTON TEXT */
+
+    languageButton.textContent =
+        language === "fa"
+            ? "🇬🇧 English"
+            : "🇮🇷 فارسی";
+
+
+    /* PAGE TITLE */
+
+    document.title =
+        language === "fa"
+            ? "HUMA | ساخت حساب کاربری"
+            : "HUMA | Create Account";
+
+
+    /* HIDE OLD MESSAGE */
 
     message.style.display = "none";
+
 }
 
-languageButton.addEventListener("click", () => {
-    changeLanguage(currentLanguage === "en" ? "fa" : "en");
+
+/* LANGUAGE BUTTON */
+
+languageButton.addEventListener("click", function() {
+
+    changeLanguage(
+        currentLanguage === "en" ? "fa" : "en"
+    );
+
 });
+
+
+/* REGISTER FORM */
 
 form.addEventListener("submit", function(event) {
 
     event.preventDefault();
 
-    const password = document.getElementById("password").value;
-    const confirmPassword = document.getElementById("confirmPassword").value;
-    const username = document.getElementById("username").value.trim();
+    const password =
+        document.getElementById("password").value;
+
+    const confirmPassword =
+        document.getElementById("confirmPassword").value;
+
+    const username =
+        document.getElementById("username").value.trim();
+
 
     let result = "";
 
+
     if (username.length < 3) {
-        result = translations[currentLanguage].shortUsername;
+
+        result =
+            translations[currentLanguage].shortUsername;
+
     }
 
     else if (password.length < 8) {
-        result = translations[currentLanguage].shortPassword;
+
+        result =
+            translations[currentLanguage].shortPassword;
+
     }
 
     else if (password !== confirmPassword) {
-        result = translations[currentLanguage].passwordMismatch;
+
+        result =
+            translations[currentLanguage].passwordMismatch;
+
     }
 
     else {
-        result = translations[currentLanguage].backendNotReady;
+
+        result =
+            translations[currentLanguage].backendNotReady;
+
     }
 
+
     message.textContent = result;
+
     message.style.display = "block";
 
 });
+
+
+/* INITIAL LANGUAGE */
+
+changeLanguage("en");
 
 </script>
 
