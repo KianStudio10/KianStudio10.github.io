@@ -1,6 +1,6 @@
 /* =========================
    KIAN STUDIO
-   MAIN WEBSITE STYLE
+   COMPLETE MAIN STYLE
 ========================= */
 
 :root {
@@ -12,6 +12,8 @@
     --font-fa: 'Vazirmatn', sans-serif;
     --font-en: 'Manrope', sans-serif;
 }
+
+/* RESET */
 
 * {
     margin: 0;
@@ -55,7 +57,6 @@ img {
     color: black;
 }
 
-
 /* SCROLLBAR */
 
 ::-webkit-scrollbar {
@@ -71,7 +72,6 @@ img {
     border-radius: 20px;
 }
 
-
 /* SCROLL PROGRESS */
 
 .scroll-progress {
@@ -83,7 +83,6 @@ img {
     background: white;
     z-index: 9999;
 }
-
 
 /* INTRO */
 
@@ -163,7 +162,6 @@ img {
     }
 }
 
-
 /* BACKGROUND */
 
 .background-grid {
@@ -219,7 +217,6 @@ img {
     }
 }
 
-
 /* CURSOR */
 
 .cursor-dot,
@@ -258,7 +255,6 @@ img {
         display: none;
     }
 }
-
 
 /* HEADER */
 
@@ -306,6 +302,8 @@ img {
     letter-spacing: 2px;
 }
 
+/* NAVIGATION */
+
 .navigation {
     display: flex;
     align-items: center;
@@ -321,7 +319,7 @@ img {
     transition: .3s;
 }
 
-.navigation a:not(.rip-link)::after {
+.navigation a:not(.rip-link):not(.huma-register-link)::after {
     content: "";
     position: absolute;
     bottom: -8px;
@@ -342,6 +340,36 @@ img {
     width: 100%;
 }
 
+/* HUMA REGISTER BUTTON */
+
+.navigation .huma-register-link {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    padding: 9px 17px;
+    color: #fff !important;
+    background: #202020;
+    border: 1px solid rgba(255,255,255,.65);
+    border-radius: 5px;
+    font-family: var(--font-en);
+    font-size: 12px;
+    font-weight: 800;
+    white-space: nowrap;
+    visibility: visible !important;
+    opacity: 1 !important;
+    transition: .3s ease;
+}
+
+.navigation .huma-register-link:hover {
+    color: #000 !important;
+    background: #fff;
+    border-color: #fff;
+    transform: translateY(-2px);
+}
+
+.navigation .huma-register-link::after {
+    display: none !important;
+}
 
 /* RIP TOP MENU */
 
@@ -377,7 +405,6 @@ img {
 .navigation .rip-link:hover span {
     transform: translate(3px, -3px);
 }
-
 
 /* HEADER ACTIONS */
 
@@ -419,7 +446,6 @@ img {
     background: white;
     transition: .3s;
 }
-
 
 /* HERO */
 
@@ -544,7 +570,6 @@ img {
     transform: translate(-5px, 5px);
 }
 
-
 /* HERO IMAGE */
 
 .hero-art-container {
@@ -599,7 +624,6 @@ img {
     }
 }
 
-
 /* HERO BOTTOM */
 
 .hero-bottom {
@@ -648,7 +672,6 @@ img {
     color: #555;
 }
 
-
 /* GENERAL SECTIONS */
 
 .section-pad {
@@ -671,7 +694,6 @@ img {
 .section-label span:first-child {
     color: white;
 }
-
 
 /* ABOUT */
 
@@ -719,7 +741,6 @@ img {
     gap: 35px;
     border-color: white;
 }
-
 
 /* GAMES */
 
@@ -840,7 +861,6 @@ img {
     transform: translate(5px, -5px);
 }
 
-
 /* STATEMENT */
 
 .statement-section {
@@ -872,7 +892,6 @@ img {
     font-size: 9px;
     letter-spacing: 3px;
 }
-
 
 /* BLOG */
 
@@ -912,7 +931,6 @@ img {
     top: 45px;
     font-size: 25px;
 }
-
 
 /* FOOTER */
 
@@ -989,6 +1007,20 @@ img {
     letter-spacing: 2px;
 }
 
+/* FOOTER HUMA LINK */
+
+.footer-links .huma-register-link {
+    color: white !important;
+    font-weight: 800;
+    border-bottom: 1px solid #666;
+    padding-bottom: 5px;
+    transition: .3s;
+}
+
+.footer-links .huma-register-link:hover {
+    color: white !important;
+    border-color: white;
+}
 
 /* SOCIAL */
 
@@ -1030,7 +1062,6 @@ img {
     filter: grayscale(1);
 }
 
-
 /* FOOTER BOTTOM */
 
 .footer-bottom {
@@ -1043,7 +1074,6 @@ img {
     font-size: 9px;
     letter-spacing: 2px;
 }
-
 
 /* REVEAL */
 
@@ -1058,8 +1088,7 @@ img {
     transform: translateY(0);
 }
 
-
-/* MOBILE */
+/* TABLET */
 
 @media (max-width: 1100px) {
 
@@ -1079,12 +1108,18 @@ img {
         padding: 8px 12px;
     }
 
+    .navigation .huma-register-link {
+        padding: 8px 11px;
+        font-size: 11px;
+    }
+
     .hero {
         padding-left: 7%;
         padding-right: 7%;
     }
 }
 
+/* MOBILE MENU */
 
 @media (max-width: 850px) {
 
@@ -1115,16 +1150,25 @@ img {
     }
 
     .navigation.open {
-        max-height: 600px;
+        max-height: 650px;
         padding-top: 15px;
         padding-bottom: 25px;
         border-color: var(--border);
+        overflow-y: auto;
     }
 
     .navigation a {
         padding: 15px 0;
         font-size: 14px;
         border-bottom: 1px solid rgba(255,255,255,.07);
+    }
+
+    .navigation .huma-register-link {
+        align-self: flex-start;
+        margin-top: 15px;
+        padding: 12px 22px;
+        border: 1px solid rgba(255,255,255,.65);
+        background: #202020;
     }
 
     .navigation .rip-link {
@@ -1170,9 +1214,9 @@ img {
     .footer-brand {
         grid-column: 1 / -1;
     }
-
 }
 
+/* SMALL MOBILE */
 
 @media (max-width: 550px) {
 
@@ -1260,9 +1304,7 @@ img {
         flex-direction: column;
         font-size: 8px;
     }
-
 }
-
 
 /* REDUCE MOTION */
 
@@ -1275,24 +1317,4 @@ img {
         transition-duration: .01ms !important;
         scroll-behavior: auto !important;
     }
-
-}
-.huma-register-link {
-    display: inline-flex !important;
-    align-items: center;
-    justify-content: center;
-    padding: 9px 17px;
-    border: 1px solid #666;
-    border-radius: 6px;
-    color: #fff !important;
-    background: #202020;
-    text-decoration: none;
-    white-space: nowrap;
-    visibility: visible !important;
-    opacity: 1 !important;
-}
-
-.huma-register-link:hover {
-    background: #fff;
-    color: #000 !important;
 }
