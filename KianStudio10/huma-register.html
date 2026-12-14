@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr">
+
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -9,7 +10,7 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
 <style>
 * {
@@ -27,6 +28,11 @@ body {
     align-items: center;
     justify-content: center;
     padding: 25px;
+    transition: .25s;
+}
+
+body.persian {
+    font-family: 'Vazirmatn', sans-serif;
 }
 
 .background {
@@ -46,6 +52,32 @@ body {
     border: 1px solid #353535;
     border-radius: 15px;
     box-shadow: 0 25px 80px rgba(0,0,0,.5);
+    position: relative;
+}
+
+.language-switch {
+    position: absolute;
+    top: 18px;
+    right: 18px;
+    width: auto;
+    margin: 0;
+    padding: 7px 12px;
+    background: #222;
+    color: #ddd;
+    border: 1px solid #444;
+    border-radius: 5px;
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+body.persian .language-switch {
+    right: auto;
+    left: 18px;
+}
+
+.language-switch:hover {
+    background: #333;
+    transform: none;
 }
 
 .logo {
@@ -111,7 +143,11 @@ input::placeholder {
     color: #555;
 }
 
-button {
+body.persian input {
+    text-align: right;
+}
+
+button.submit-button {
     width: 100%;
     padding: 15px;
     margin-top: 10px;
@@ -127,9 +163,13 @@ button {
     transition: .25s;
 }
 
-button:hover {
+button.submit-button:hover {
     background: white;
     transform: translateY(-2px);
+}
+
+body.persian button.submit-button {
+    letter-spacing: 0;
 }
 
 .message {
@@ -154,7 +194,7 @@ button:hover {
 
 @media(max-width: 480px) {
     .register-box {
-        padding: 30px 22px;
+        padding: 45px 22px 30px;
     }
 }
 </style>
@@ -166,51 +206,109 @@ button:hover {
 
 <main class="register-box">
 
+    <button type="button" class="language-switch" id="languageButton">
+        FA
+    </button>
+
     <header class="logo">
         <h1>HUMA</h1>
         <p>ACCOUNT SYSTEM</p>
     </header>
 
-    <h2 class="title">Create Account</h2>
-    <p class="subtitle">Create your HUMA account.</p>
+    <h2 class="title" data-en="Create Account" data-fa="ساخت حساب کاربری">
+        Create Account
+    </h2>
+
+    <p class="subtitle"
+       data-en="Create your HUMA account."
+       data-fa="حساب کاربری HUMA خود را بسازید.">
+        Create your HUMA account.
+    </p>
 
     <form id="registerForm">
 
         <div class="form-group">
-            <label for="name">FULL NAME</label>
+            <label for="name"
+                   data-en="FULL NAME"
+                   data-fa="نام و نام خانوادگی">
+                FULL NAME
+            </label>
+
             <input id="name" type="text"
-                   placeholder="Your name" required>
+                   placeholder="Your name"
+                   data-placeholder-en="Your name"
+                   data-placeholder-fa="نام شما"
+                   autocomplete="name"
+                   required>
         </div>
 
         <div class="form-group">
-            <label for="username">HUMA USERNAME</label>
+            <label for="username"
+                   data-en="HUMA USERNAME"
+                   data-fa="نام کاربری HUMA">
+                HUMA USERNAME
+            </label>
+
             <input id="username" type="text"
                    placeholder="Choose a username"
-                   minlength="3" required>
+                   data-placeholder-en="Choose a username"
+                   data-placeholder-fa="یک نام کاربری انتخاب کنید"
+                   minlength="3"
+                   autocomplete="username"
+                   required>
         </div>
 
         <div class="form-group">
-            <label for="contact">EMAIL OR PHONE NUMBER</label>
+            <label for="contact"
+                   data-en="EMAIL OR PHONE NUMBER"
+                   data-fa="ایمیل یا شماره تلفن">
+                EMAIL OR PHONE NUMBER
+            </label>
+
             <input id="contact" type="text"
                    placeholder="Email or +989xxxxxxxxx"
+                   data-placeholder-en="Email or +989xxxxxxxxx"
+                   data-placeholder-fa="ایمیل یا شماره تلفن"
+                   autocomplete="email"
                    required>
         </div>
 
         <div class="form-group">
-            <label for="password">PASSWORD</label>
+            <label for="password"
+                   data-en="PASSWORD"
+                   data-fa="رمز عبور">
+                PASSWORD
+            </label>
+
             <input id="password" type="password"
                    placeholder="Create password"
-                   minlength="8" required>
-        </div>
-
-        <div class="form-group">
-            <label for="confirmPassword">CONFIRM PASSWORD</label>
-            <input id="confirmPassword" type="password"
-                   placeholder="Repeat password"
+                   data-placeholder-en="Create password"
+                   data-placeholder-fa="یک رمز عبور بسازید"
+                   minlength="8"
+                   autocomplete="new-password"
                    required>
         </div>
 
-        <button type="submit">CREATE ACCOUNT</button>
+        <div class="form-group">
+            <label for="confirmPassword"
+                   data-en="CONFIRM PASSWORD"
+                   data-fa="تکرار رمز عبور">
+                CONFIRM PASSWORD
+            </label>
+
+            <input id="confirmPassword" type="password"
+                   placeholder="Repeat password"
+                   data-placeholder-en="Repeat password"
+                   data-placeholder-fa="رمز عبور را تکرار کنید"
+                   autocomplete="new-password"
+                   required>
+        </div>
+
+        <button type="submit" class="submit-button"
+                data-en="CREATE ACCOUNT"
+                data-fa="ساخت حساب کاربری">
+            CREATE ACCOUNT
+        </button>
 
         <div class="message" id="message"></div>
 
@@ -223,26 +321,96 @@ button:hover {
 </main>
 
 <script>
+
 const form = document.getElementById("registerForm");
 const message = document.getElementById("message");
+const languageButton = document.getElementById("languageButton");
+
+let currentLanguage = "en";
+
+const translations = {
+    en: {
+        passwordMismatch: "Passwords do not match.",
+        backendNotReady: "The registration interface is ready. Account storage is not connected yet.",
+        shortPassword: "Password must contain at least 8 characters.",
+        shortUsername: "Username must contain at least 3 characters."
+    },
+
+    fa: {
+        passwordMismatch: "رمزهای عبور با یکدیگر مطابقت ندارند.",
+        backendNotReady: "صفحه ثبت‌نام آماده است؛ اما سیستم ذخیره و ساخت حساب هنوز متصل نشده است.",
+        shortPassword: "رمز عبور باید حداقل ۸ کاراکتر داشته باشد.",
+        shortUsername: "نام کاربری باید حداقل ۳ کاراکتر داشته باشد."
+    }
+};
+
+function changeLanguage(language) {
+
+    currentLanguage = language;
+
+    document.documentElement.lang = language;
+    document.documentElement.dir = language === "fa" ? "rtl" : "ltr";
+
+    document.body.classList.toggle("persian", language === "fa");
+
+    document.querySelectorAll("[data-en][data-fa]").forEach(element => {
+        element.textContent = element.getAttribute(
+            language === "fa" ? "data-fa" : "data-en"
+        );
+    });
+
+    document.querySelectorAll("[data-placeholder-en][data-placeholder-fa]").forEach(element => {
+        element.placeholder = element.getAttribute(
+            language === "fa"
+                ? "data-placeholder-fa"
+                : "data-placeholder-en"
+        );
+    });
+
+    languageButton.textContent = language === "fa" ? "EN" : "FA";
+
+    document.title = language === "fa"
+        ? "HUMA | ساخت حساب کاربری"
+        : "HUMA | Create Account";
+
+    message.style.display = "none";
+}
+
+languageButton.addEventListener("click", () => {
+    changeLanguage(currentLanguage === "en" ? "fa" : "en");
+});
 
 form.addEventListener("submit", function(event) {
+
     event.preventDefault();
 
     const password = document.getElementById("password").value;
     const confirmPassword = document.getElementById("confirmPassword").value;
+    const username = document.getElementById("username").value.trim();
 
-    if (password !== confirmPassword) {
-        message.textContent = "Passwords do not match.";
-        message.style.display = "block";
-        return;
+    let result = "";
+
+    if (username.length < 3) {
+        result = translations[currentLanguage].shortUsername;
     }
 
-    message.textContent =
-        "The registration interface is ready. Account storage is not connected yet.";
+    else if (password.length < 8) {
+        result = translations[currentLanguage].shortPassword;
+    }
 
+    else if (password !== confirmPassword) {
+        result = translations[currentLanguage].passwordMismatch;
+    }
+
+    else {
+        result = translations[currentLanguage].backendNotReady;
+    }
+
+    message.textContent = result;
     message.style.display = "block";
+
 });
+
 </script>
 
 </body>
