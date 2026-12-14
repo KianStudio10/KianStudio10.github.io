@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080808">
+
+<title>HUMA | Create Account</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: #080808;
+    color: #fff;
+    font-family: 'Manrope', sans-serif;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 25px;
+}
+
+.background {
+    position: fixed;
+    inset: 0;
+    background:
+        radial-gradient(ellipse at 50% 20%, #292929 0%, transparent 55%),
+        #080808;
+    z-index: -1;
+}
+
+.register-box {
+    width: 100%;
+    max-width: 440px;
+    padding: 42px;
+    background: rgba(22,22,22,.92);
+    border: 1px solid #353535;
+    border-radius: 15px;
+    box-shadow: 0 25px 80px rgba(0,0,0,.5);
+}
+
+.logo {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.logo h1 {
+    font-size: 38px;
+    font-weight: 800;
+    letter-spacing: 9px;
+}
+
+.logo p {
+    color: #777;
+    font-size: 10px;
+    letter-spacing: 4px;
+    margin-top: 9px;
+}
+
+.title {
+    font-size: 21px;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.subtitle {
+    color: #858585;
+    font-size: 12px;
+    margin-bottom: 28px;
+}
+
+.form-group {
+    margin-bottom: 18px;
+}
+
+label {
+    display: block;
+    color: #aaa;
+    font-size: 11px;
+    margin-bottom: 9px;
+}
+
+input {
+    width: 100%;
+    padding: 14px 15px;
+    background: #101010;
+    border: 1px solid #353535;
+    border-radius: 7px;
+    outline: none;
+    color: white;
+    font-family: inherit;
+    font-size: 13px;
+    transition: .25s;
+}
+
+input:focus {
+    border-color: #aaa;
+    background: #151515;
+}
+
+input::placeholder {
+    color: #555;
+}
+
+button {
+    width: 100%;
+    padding: 15px;
+    margin-top: 10px;
+    background: #e5e5e5;
+    color: #080808;
+    border: none;
+    border-radius: 7px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: .25s;
+}
+
+button:hover {
+    background: white;
+    transform: translateY(-2px);
+}
+
+.message {
+    display: none;
+    margin-top: 18px;
+    padding: 12px;
+    border-radius: 6px;
+    background: #252525;
+    color: #ccc;
+    font-size: 12px;
+    text-align: center;
+    line-height: 1.8;
+}
+
+.footer {
+    text-align: center;
+    color: #555;
+    font-size: 10px;
+    margin-top: 30px;
+    letter-spacing: 1px;
+}
+
+@media(max-width: 480px) {
+    .register-box {
+        padding: 30px 22px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="background"></div>
+
+<main class="register-box">
+
+    <header class="logo">
+        <h1>HUMA</h1>
+        <p>ACCOUNT SYSTEM</p>
+    </header>
+
+    <h2 class="title">Create Account</h2>
+    <p class="subtitle">Create your HUMA account.</p>
+
+    <form id="registerForm">
+
+        <div class="form-group">
+            <label for="name">FULL NAME</label>
+            <input id="name" type="text"
+                   placeholder="Your name" required>
+        </div>
+
+        <div class="form-group">
+            <label for="username">HUMA USERNAME</label>
+            <input id="username" type="text"
+                   placeholder="Choose a username"
+                   minlength="3" required>
+        </div>
+
+        <div class="form-group">
+            <label for="contact">EMAIL OR PHONE NUMBER</label>
+            <input id="contact" type="text"
+                   placeholder="Email or +989xxxxxxxxx"
+                   required>
+        </div>
+
+        <div class="form-group">
+            <label for="password">PASSWORD</label>
+            <input id="password" type="password"
+                   placeholder="Create password"
+                   minlength="8" required>
+        </div>
+
+        <div class="form-group">
+            <label for="confirmPassword">CONFIRM PASSWORD</label>
+            <input id="confirmPassword" type="password"
+                   placeholder="Repeat password"
+                   required>
+        </div>
+
+        <button type="submit">CREATE ACCOUNT</button>
+
+        <div class="message" id="message"></div>
+
+    </form>
+
+    <footer class="footer">
+        KIAN STUDIO © 2026
+    </footer>
+
+</main>
+
+<script>
+const form = document.getElementById("registerForm");
+const message = document.getElementById("message");
+
+form.addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    const password = document.getElementById("password").value;
+    const confirmPassword = document.getElementById("confirmPassword").value;
+
+    if (password !== confirmPassword) {
+        message.textContent = "Passwords do not match.";
+        message.style.display = "block";
+        return;
+    }
+
+    message.textContent =
+        "The registration interface is ready. Account storage is not connected yet.";
+
+    message.style.display = "block";
+});
+</script>
+
+</body>
+</html>
